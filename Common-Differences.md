@@ -1,3 +1,5 @@
+A list of common issues when a role hasn't been FreeBSD-ified, and how to fix them.
+
 # Different paths
 
 Usually manifests as: `No such file or directory` error. 
