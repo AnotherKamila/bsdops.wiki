@@ -14,6 +14,12 @@ Usually manifests as: pkg complaining about no installation candidates
 
 DebOps puts package names into variables defined in (usually) `some_role/defaults/main.yml`. Currently it is best if you fix this in your project repo by overriding the variable in your `ansible/group_vars/freebsd` (and please please please let me know, e.g. by filing an issue here). Closing issue #1 will enable a better way of fixing these things.
 
+# A group named `root` does not exist on FreeBSD
+
+DebOps sets many config files to be owned by group `root`, but on FreeBSD gid 0 is `wheel` and `root` does not exist.
+
+How to best fix this is a decision I haven't made yet, see #3.
+
 # A role makes no sense on FreeBSD
 
 DebOps roles tend to have a variable that can be used to disable them. You can set that variable in your project's `ansible/group_vars/freebsd` (and please let me know, e.g. by filing an issue here). Again, closing #1 will enable a better way of overriding the default variables.
